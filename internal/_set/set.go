@@ -6,6 +6,14 @@ func New[T comparable]() Set[T] {
 	return Set[T]{}
 }
 
+func Init[T comparable](values ...T) Set[T] {
+	s := New[T]()
+	for _, v := range values {
+		s.Add(v)
+	}
+	return s
+}
+
 func FromSlice[T comparable](s []T) Set[T] {
 	set := make(Set[T], len(s))
 	for _, item := range s {
