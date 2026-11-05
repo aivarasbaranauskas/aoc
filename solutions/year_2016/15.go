@@ -2,9 +2,9 @@ package year_2016
 
 import (
 	"bytes"
-	"slices"
 	"strconv"
 
+	"github.com/aivarasbaranauskas/aoc/internal/_a"
 	"github.com/aivarasbaranauskas/aoc/internal/optimistic"
 )
 
@@ -37,21 +37,27 @@ func (d Day15) parse(input []byte) ([]int, []int) {
 		sizes[i] = optimistic.AtoiBFast(v[12 : 12+bytes.IndexByte(v[12:], ' ')])
 		positions[i] = optimistic.AtoiBFast(v[bytes.LastIndexByte(v, ' ')+1 : len(v)-1])
 	}
+
 	return sizes, positions
 }
 
-func (Day15) solve(sizes []int, positions []int) string {
+func (d Day15) solve(sizes []int, positions []int) string {
 	target := make([]int, len(sizes))
 	for i, v := range sizes {
 		target[i] = v - 1 - (i % v)
 	}
 
-	for t := 0; ; t++ {
-		if slices.Equal(target, positions) {
-			return strconv.Itoa(t)
-		}
-		for i := range positions {
-			positions[i] = (positions[i] + 1) % sizes[i]
-		}
+	return strconv.Itoa(d.distance(sizes, target) - d.distance(sizes, positions))
+}
+
+func (Day15) distance(sizes []int, target []int) int {
+	t, m := 0, 1
+	for i := range len(sizes) {
+		s := sizes[i]
+		t += m * (((target[i] - t) * _a.Inverse(m, s)) % s)
+		m *= s
+		t = t % m
 	}
+
+	return t
 }
