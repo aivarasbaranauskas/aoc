@@ -11,6 +11,7 @@ import (
 	"github.com/aivarasbaranauskas/aoc/solutions/year_2023"
 	"github.com/aivarasbaranauskas/aoc/solutions/year_2024"
 	"github.com/aivarasbaranauskas/aoc/solutions/year_2025"
+	"github.com/aivarasbaranauskas/aoc/solutions/year_2026"
 )
 
 var solutions = map[int]map[int]framework.Solution{
@@ -23,4 +24,5 @@ var solutions = map[int]map[int]framework.Solution{
 	2023: year_2023.Solutions,
 	2024: year_2024.Solutions,
 	2025: year_2025.Solutions,
+	2026: year_2026.Solutions,
 }
