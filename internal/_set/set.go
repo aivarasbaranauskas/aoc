@@ -1,5 +1,7 @@
 package _set
 
+import "iter"
+
 type Set[T comparable] map[T]struct{}
 
 func New[T comparable]() Set[T] {
@@ -94,4 +96,14 @@ func (s Set[T]) MinBy(f func(T) int) T {
 
 func (s Set[T]) Len() int {
 	return len(s)
+}
+
+func (s Set[T]) Iter() iter.Seq[T] {
+	return func(yield func(T) bool) {
+		for item := range s {
+			if !yield(item) {
+				return
+			}
+		}
+	}
 }

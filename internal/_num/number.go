@@ -45,3 +45,23 @@ func Abs[T SignedNumeric](x T) T {
 func FastBoolToInt(b bool) int {
 	return int(*(*byte)(unsafe.Pointer(&b)))
 }
+
+func IntPow(a, p int) int {
+	if p < 0 {
+		panic("can't do int pow with negative pow")
+	}
+
+	if p == 0 {
+		return 1
+	}
+
+	if p == 1 {
+		return a
+	}
+
+	result := a
+	for i := 2; i <= p; i++ {
+		result *= a
+	}
+	return result
+}

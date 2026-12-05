@@ -1,8 +1,9 @@
 package optimistic
 
 import (
-	"github.com/aivarasbaranauskas/aoc/internal/_a"
 	"strconv"
+
+	"github.com/aivarasbaranauskas/aoc/internal/_a"
 )
 
 func Atoi(s string) int {
@@ -19,6 +20,10 @@ func AtoiBFast(s []byte) int {
 		n = n*10 + int(ch-'0')
 	}
 	return n
+}
+
+func CharToInt(c byte) int {
+	return int(c - '0')
 }
 
 func ParseInt(s string, base int, bitSize int) int64 {
