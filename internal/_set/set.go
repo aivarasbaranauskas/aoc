@@ -33,6 +33,10 @@ func (s Set[T]) Has(item T) bool {
 	return ok
 }
 
+func (s Set[T]) HasNot(item T) bool {
+	return !s.Has(item)
+}
+
 func (s Set[T]) Add(item T) {
 	s[item] = struct{}{}
 }
