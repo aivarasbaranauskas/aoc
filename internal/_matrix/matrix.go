@@ -2,12 +2,13 @@ package _matrix
 
 import (
 	"bufio"
-	"github.com/aivarasbaranauskas/aoc/internal/_num"
-	"github.com/aivarasbaranauskas/aoc/internal/_slice"
-	"github.com/aivarasbaranauskas/aoc/internal/optimistic"
 	"io"
 	"math"
 	"strings"
+
+	"github.com/aivarasbaranauskas/aoc/internal/_num"
+	"github.com/aivarasbaranauskas/aoc/internal/_slice"
+	"github.com/aivarasbaranauskas/aoc/internal/optimistic"
 )
 
 func Transpose[T any](m [][]T) [][]T {
@@ -111,4 +112,83 @@ func ReadIntMatrix(r io.Reader) [][]int {
 		m = append(m, _slice.Map(strings.Split(s.Text(), ""), optimistic.Atoi))
 	}
 	return m
+}
+
+func Zeros[T _num.Numeric](rows, cols int) [][]T {
+	m := make([][]T, rows)
+	for i := range rows {
+		m[i] = make([]T, cols)
+	}
+	return m
+}
+
+func Rref(m [][]float64) ([][]float64, []int) {
+	lead := 0
+	rowCount := len(m)
+	columnCount := len(m[0])
+Loop:
+	for r := range rowCount {
+		if lead >= columnCount {
+			break
+		}
+		i := r
+		for m[i][lead] == 0 {
+			i++
+			if rowCount == i {
+				i = r
+				lead++
+				if columnCount == lead {
+					break Loop
+				}
+			}
+		}
+		m[i], m[r] = m[r], m[i]
+		f := m[r][lead]
+		for j := range m[r] {
+			m[r][j] /= f
+		}
+		for i = range rowCount {
+			if i != r {
+				f = m[i][lead]
+				for j, e := range m[r] {
+					m[i][j] = m[i][j] - e*f
+					m[i][j] = math.Round(m[i][j]*100000000) / 100000000
+				}
+			}
+		}
+		lead++
+	}
+
+	pivot := make([]int, 0, columnCount)
+ColumnLoop:
+	for i := range m[0] {
+		onesCt := 0
+		lastOneRowI := -1
+		for j := range m {
+			switch m[j][i] {
+			case 0:
+				continue
+			case 1:
+				onesCt++
+				lastOneRowI = j
+			default:
+				continue ColumnLoop
+			}
+		}
+
+		if onesCt != 1 {
+			continue
+		}
+
+		for j := range i {
+			if m[lastOneRowI][j] != 0 {
+				// 1 is not leading
+				continue ColumnLoop
+			}
+		}
+
+		pivot = append(pivot, i)
+	}
+
+	return m, pivot
 }
