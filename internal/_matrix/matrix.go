@@ -122,6 +122,14 @@ func Zeros[T _num.Numeric](rows, cols int) [][]T {
 	return m
 }
 
+func New[T any](rows, cols int) [][]T {
+	m := make([][]T, rows)
+	for i := range rows {
+		m[i] = make([]T, cols)
+	}
+	return m
+}
+
 func Rref(m [][]float64) ([][]float64, []int) {
 	lead := 0
 	rowCount := len(m)

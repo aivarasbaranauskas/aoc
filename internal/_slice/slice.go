@@ -121,3 +121,10 @@ func MaxI[S ~[]E, E cmp.Ordered](x S) (int, E) {
 	}
 	return mi, m
 }
+
+func Fill[E any](s []E, v E) {
+	s[0] = v
+	for i := 1; i < len(s); i *= 2 {
+		copy(s[i:], s[:i])
+	}
+}
