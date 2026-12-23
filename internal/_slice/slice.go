@@ -13,6 +13,12 @@ func Map[Tin, Tout any](in []Tin, f func(Tin) Tout) []Tout {
 	return out
 }
 
+func Mutate[T any](a []T, f func(T) T) {
+	for i, x := range a {
+		a[i] = f(x)
+	}
+}
+
 func MapI[Tin, Tout any](in iter.Seq[Tin], f func(Tin) Tout) iter.Seq[Tout] {
 	return func(yield func(Tout) bool) {
 		for v := range in {
